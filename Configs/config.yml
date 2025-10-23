@@ -1,0 +1,4 @@
+# Configuração do status do bot
+status:
+  tipo: "jogando" # jogando, ouvindo, assistindo, transmitindo (url)
+  texto: "ecoestudios.com.br"

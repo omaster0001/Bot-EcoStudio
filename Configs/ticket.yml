@@ -1,0 +1,371 @@
+# Configurações do Sistema de Tickets
+ticket_category_id: 1396928455571931365  # Substitua pelo ID real da categoria
+log_channel_id: 1396928455571931366  # Canal para logs (opcional)
+
+# Configurações do Embed
+Ticket:
+  # Configurações do Modal de Criação de Ticket
+  Modal:
+    title: "🎫 Criar Ticket - {category}"
+    
+    # Configuração dos campos do modal
+    fields:
+      - label: "📝 Problem Description"
+        placeholder: "Describe your problem or question in detail..."
+        style: "long"  # short ou long
+        required: true
+        max_length: 1000
+        min_length: 10
+
+  # Mensagem do menu do ticket
+  Embed_menu:
+    title: "🔖 Technical Support - Eco Studios"
+    description: |
+      Hello! Welcome to the technical support system.
+      
+      **To speed up assistance, please provide:**
+      • Detailed description of the problem
+      • Screenshots/evidence (if possible)
+      • When the problem started
+      • Your server/game nickname (if applicable)
+      
+      Our team will respond shortly. Thank you for your patience!
+    
+    color: "0x00FF7F" #Cor em hex
+    thumbnail: "https://i.imgur.com/exemplo.png"
+    image: ""
+
+    author_nome: "Support"
+    author_icone: "https://example.com/author_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Eco Studios Support Team"
+    footer_icon: "https://i.imgur.com/icon.png"
+
+    # Configurações do Dropdown
+    dropdown:
+      placeholder: "Select the type of support..."
+      
+      opcoes:
+        - label: "Support"
+          description: "Technical issues and bugs"
+          emoji: "🔧"
+          value: "technical_support"
+        
+        - label: "General Questions"
+          description: "Questions about the server/marketplace"
+          emoji: "❓"
+          value: "general_questions"
+
+        - label: "Order"
+          description: "Place an Order or Request a Quote"
+          emoji: "📦"
+          value: "place_order"
+
+        - label: "Partnership"
+          description: "Partnership proposals"
+          emoji: "🤝"
+          value: "partnership"
+
+  # Initial embed shown when a ticket is created
+  Embed_ticket_initial:
+    title: "🎫 New Ticket Created - Eco Studios"
+    description: |
+      **👤 Requester:** {user_mention}
+      **🏷️ Category:** {category}
+      **🆔 Ticket ID:** `{ticket_id}`
+      **📧 Email:** `{email}`
+      
+      **📝 Description:**
+      {description}
+      
+      **⏳ Status:** Awaiting support
+      **👥 Use the buttons below to claim or close the ticket**
+    
+    color: "0x00FF7F" #Hex color
+    thumbnail: "https://i.imgur.com/ticket-new.png"
+    image: ""
+
+    author_nome: "Ticket System"
+    author_icone: "https://example.com/ticket_system_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Awaiting support • Use the buttons below"
+    footer_icon: "https://i.imgur.com/waiting-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+    # Initial button settings
+    buttons:
+      assume_ticket:
+        label: "Claim Ticket"
+        emoji: "👤"
+        style: "success"
+      
+      close_ticket:
+        label: "Close Ticket"
+        emoji: "🔒"
+        style: "danger"
+
+  # Embed shown when someone claims the ticket
+  Embed_ticket_assumed:
+    title: "✅ Ticket Claimed - Eco Studios"
+    description: |
+      **👤 Ticket claimed by:** {staff_mention}
+      **🎫 Ticket ID:** `{ticket_id}`
+      **👥 Ticket Owner:** {ticket_owner_mention}
+      **📧 Email:** `{email}`
+      **🕐 Claimed at:** {timestamp}
+      
+      **📋 Support has started!**
+    
+    color: "0x00FF00" #Green color for claimed
+    thumbnail: "https://i.imgur.com/ticket-assumed.png"
+    image: ""
+
+    author_nome: "Ticket Claimed"
+    author_icone: "https://example.com/assumed_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Claimed by {staff_name}"
+    footer_icon: "https://i.imgur.com/staff-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+  # Log when a ticket is opened
+  Embed_log_open:
+    title: "📋 New Ticket Created - Eco Studios"
+    description: |
+      A new ticket has been created in the support system.
+      
+      **👤 User:** {user_mention}
+      **📍 Channel:** {channel}
+      **🏷️ Category:** {category}
+      **🆔 Ticket ID:** `{ticket_id}`
+      **🌐 Server:** {guild}
+    
+    color: "0x00FF7F" #Hex color
+    thumbnail: "https://i.imgur.com/ticket-log.png"
+    image: ""
+
+    author_nome: "Log System"
+    author_icone: "https://example.com/log_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "System Log - Eco Studios"
+    footer_icon: "https://i.imgur.com/log-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+  # Log when a ticket is closed
+  Embed_log_close:
+    title: "🔒 Ticket Closed - Eco Studios"
+    description: |
+      A ticket has been closed in the support system.
+      
+      **👤 Closed by:** {closed_by_mention}
+      **📍 Channel:** `{channel_name}`
+      **👨‍💼 Ticket Owner:** {ticket_owner_mention}
+      **🌐 Server:** {guild}
+    
+    color: "0xFF0000" #Red color for closing
+    thumbnail: "https://i.imgur.com/ticket-close.png"
+    image: ""
+
+    author_nome: "Log System - Closing"
+    author_icone: "https://example.com/close_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Ticket Closed - Eco Studios"
+    footer_icon: "https://i.imgur.com/close-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+  # Embed shown inside the ticket channel
+  Embed_ticket_channel:
+    title: "🎫 Ticket Created - Eco Studios"
+    description: |
+      Hello {user_mention}! Welcome to your support ticket.
+      
+      **📋 Ticket Information:**
+      • **Ticket ID:** `{ticket_id}`
+      • **Category:** {category}
+      • **Channel:** {channel}
+      
+      **⚡ To speed up assistance, please provide:**
+      • Detailed description of the problem
+      • Screenshots/evidence (if possible)
+      • When the problem started
+      • Your server/game nickname (if applicable)
+      
+      **👥 Our team will respond shortly. Thank you for your patience!**
+    
+    color: "0x00FF7F" #Hex color
+    thumbnail: "https://i.imgur.com/ticket-welcome.png"
+    image: ""
+
+    author_nome: "Ticket System"
+    author_icone: "https://example.com/ticket_system_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Eco Studios Support Team • Use the button below to close"
+    footer_icon: "https://i.imgur.com/support-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+    # Ticket button settings "primary (blue), secondary (gray), success (green), danger (red)"
+    buttons:
+      add_member:
+        label: "Add Member"
+        emoji: "👥"
+        style: "primary"
+      
+      remove_member:
+        label: "Remove Member"
+        emoji: "❌"
+        style: "secondary"
+
+      abandon_ticket:
+        label: "Abandon Ticket"
+        emoji: "🚪"
+        style: "secondary"
+
+      close_ticket:
+        label: "Close Ticket"
+        emoji: "🔒"
+        style: "danger"
+
+  # Embed shown when a user is added to the ticket
+  Embed_ticket_add_user:
+    title: "👥 Member Added"
+    description: |
+      {member.mention} was added to the ticket by {interaction.user.mention}.
+    
+    color: "0x00FF7F" #Hex color
+    thumbnail: "https://i.imgur.com/ticket-new.png"
+    image: ""
+
+    author_nome: "Ticket System"
+    author_icone: "https://example.com/ticket_system_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Awaiting support • Use the buttons below"
+    footer_icon: "https://i.imgur.com/waiting-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+  # Embed shown when a user is removed from the ticket
+  Embed_ticket_remove_user:
+    title: "🚫 Member Removed"
+    description: |
+      {member.mention} was removed from the ticket by {interaction.user.mention}.
+    
+    color: "0x00FF7F" #Hex color
+    thumbnail: "https://i.imgur.com/ticket-new.png"
+    image: ""
+
+    author_nome: "Ticket System"
+    author_icone: "https://example.com/ticket_system_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Awaiting support • Use the buttons below"
+    footer_icon: "https://i.imgur.com/waiting-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+  # Embed shown when the ticket is being closed
+  Embed_ticket_closed:
+    title: "🔒 Ticket Being Closed - Eco Studios"
+    description: |
+      🔒 **TICKET BEING CLOSED**
+      
+      This ticket is being closed by {closed_by_mention}.
+      
+      **📋 Closing Information:**
+      • **Closed by:** {closed_by_mention}
+      • **Ticket Owner:** {user_mention}
+      • **Channel:** {channel_name}
+      • **Ticket ID:** `{ticket_id}`
+      • **Category:** {category}
+      
+      **⏱️ The channel will be deleted in 2 seconds...**
+    
+    color: "0xFF0000"
+    thumbnail: "https://i.imgur.com/ticket-welcome.png"
+    image: ""
+
+    author_nome: "Ticket System"
+    author_icone: "https://example.com/ticket_system_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Eco Studios Support Team • Use the button below to close"
+    footer_icon: "https://i.imgur.com/support-footer.png"
+    
+    # Timestamp control (optional)
+    show_timestamp: true
+  
+  # Embed shown when the ticket is abandoned
+  Embed_ticket_abandoned:
+    title: "🎫 Ticket Available"
+    description: |
+      **👤 Ticket abandoned by:** {user_mention}
+      **📍 Channel:** {channel_mention}
+      
+      **This ticket is available again for support.**
+    
+    color: "0x00FF7F" #Hex color
+    thumbnail: "https://i.imgur.com/ticket-abandoned.png"
+    image: ""
+
+    author_nome: "Ticket System"
+    author_icone: "https://example.com/ticket_system_icon.png"
+    author_url: "https://example.com"
+
+    footer_text: "Ticket Abandoned • Available for support"
+    footer_icon: "https://i.imgur.com/abandoned-footer.png"
+
+    # Timestamp control (optional)
+    show_timestamp: true
+
+  # Permissions to be applied to the ticket
+  Ticket_permission:
+
+    # IDs of roles that can see all tickets
+    cargo_staff:
+      - 912380408002379906 # Current role
+
+    # Staff permissions
+    staff_permission:
+      read_messages: true
+      send_messages: true
+      view_channel: true
+      attach_files: true
+      embed_links: true
+      read_message_history: true
+      add_reactions: true
+      use_external_emojis: true
+
+    # User (requester) permissions
+    users_permission:
+      view_channel: true
+      read_messages: true
+      send_messages: true
+      attach_files: true
+      embed_links: true
+      read_message_history: true
+      add_reactions: true
+      use_external_emojis: true
+
+    # Permissions for everyone
+    everyone_permissions:
+      read_messages: false
+      send_messages: false
+      add_reactions: false
+      create_instant_invite: false
